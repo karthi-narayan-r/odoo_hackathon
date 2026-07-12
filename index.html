@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AssetFlow - Enterprise Asset & Resource Management</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <div id="app-container">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">AF</div>
+        <span class="logo-text">AssetFlow</span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" data-screen="dashboard" id="nav-dashboard">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 13h1v7c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-7h1a1 1 0 0 0 .707-1.707l-9-9a.999.999 0 0 0-1.414 0l-9 9A1 1 0 0 0 3 13zm7 7v-5h4v5h-4zm2-15.586 6 6V20h-2v-5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v5H6v-9.586l6-6z"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link admin-only" data-screen="org-setup" id="nav-org-setup">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M11 11h2v6h-2zm0-4h2v2h-2z"/></svg>
+              <span>Org Setup</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-screen="assets" id="nav-assets">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20 3H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2zM4 19V7h16v12H4z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="16" cy="11" r="1"/></svg>
+              <span>Asset Directory</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-screen="allocation" id="nav-allocation">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m19 12-7-5v4H5v2h7v4z"/></svg>
+              <span>Allocation & Transfer</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-screen="booking" id="nav-booking">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm1-13h-2v6h5v-2h-3z"/></svg>
+              <span>Resource Booking</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-screen="maintenance" id="nav-maintenance">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+              <span>Maintenance</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-screen="audit" id="nav-audit">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m10 15.586-3.293-3.293-1.414 1.414L10 18.414l9-9-1.414-1.414z"/></svg>
+              <span>Asset Audit</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-screen="reports" id="nav-reports">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V5c0-1.103-.897-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+              <span>Reports & Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-screen="logs" id="nav-logs">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.314-12.784a1.009 1.009 0 0 0-1.372.37l-3 5.5a1.001 1.001 0 0 0 .548 1.442l5.5 2a1.004 1.004 0 0 0 1.309-1.282l-2-5.5a1.01 1.01 0 0 0-.985-.53zM12 13c-.552 0-1-.448-1-1s.448-1 1-1 1 .448 1 1-.448 1-1 1z"/></svg>
+              <span>Activity Logs</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="btn-logout" class="btn btn-secondary">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <header id="top-bar">
+        <div class="header-left">
+          <button id="menu-toggle" class="btn btn-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+          </button>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <!-- Live User Switcher / Profile -->
+          <div id="user-profile-badge">
+            <span class="user-role-tag" id="header-user-role">Admin</span>
+            <span class="user-name" id="header-user-name">Alex Rivera</span>
+            <select id="user-role-switcher" class="form-control select-compact">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views (Dynamic Inner HTML Managed by app.js) -->
+      <div id="content-container">
+        <!-- Rendered Screen Views Go Here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Auth Wrapper (Overlay Screen) -->
+  <div id="auth-screen" class="hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="logo-icon-lg">AF</div>
+        <h2>AssetFlow</h2>
+        <p>Enterprise Asset & Resource Management</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login">Login</button>
+        <button class="auth-tab" id="tab-signup">Sign Up</button>
+      </div>
+
+      <form id="auth-form">
+        <div class="form-group" id="group-name" style="display: none;">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="John Doe" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" required placeholder="name@company.com" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" class="form-control">
+        </div>
+        <div class="form-group" id="group-dept" style="display: none;">
+          <label for="auth-dept">Department</label>
+          <select id="auth-dept" class="form-control">
+            <!-- Loaded dynamically -->
+          </select>
+        </div>
+
+        <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+      <div class="auth-note">
+        Sign up creates an employee account. Admin roles are assigned later by system administrators.
+      </div>
+    </div>
+  </div>
+
+  <!-- Load core Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
